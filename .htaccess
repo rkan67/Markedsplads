@@ -1,0 +1,17 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+# Alt i projektroden (src/, templates/, bin/, storage/, .env, schema.sql, README m.fl.)
+# er utilgængeligt udefra: kun index.php og statiske filer i public/css og public/uploads udleveres.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteRule ^(css|uploads)/.+\.(css|js|png|jpe?g|gif|webp|svg|ico)$ public/$0 [NC,END]
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^ index.php [L]
+</IfModule>
+
+# Ekstra sikkerhedsnet hvis mod_rewrite ikke er aktivt
+<FilesMatch "^(\.env.*|\.git.*|schema\.sql|README\.md|composer\..*)$">
+    Require all denied
+</FilesMatch>

@@ -11,6 +11,12 @@ if (PHP_SAPI === 'cli-server') {
 
 define('ROOT', dirname(__DIR__));
 
+require ROOT . '/src/Installer.php';
+if (!Installer::installed(ROOT)) {
+    $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+    Installer::run(ROOT, $dir === '/' || $dir === '.' ? '' : rtrim($dir, '/'));
+}
+
 require ROOT . '/src/bootstrap.php';
 
 $router = new Router();

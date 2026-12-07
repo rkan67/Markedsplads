@@ -9,7 +9,8 @@ function e(mixed $v): string
 
 function base_path(): string
 {
-    return rtrim((string)env('BASE_PATH', ''), '/');
+    // Rod-index.php registrerer stien automatisk; ellers bruges BASE_PATH fra .env
+    return rtrim(defined('AUTO_BASE_PATH') ? AUTO_BASE_PATH : (string)env('BASE_PATH', ''), '/');
 }
 
 function url(string $path = '/'): string
